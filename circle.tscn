@@ -1,0 +1,76 @@
+[gd_scene load_steps=5 format=3 uid="uid://mjy0dek4hw0t"]
+
+[ext_resource type="Script" path="res://circle.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="1"]
+resource_local_to_scene = true
+
+[sub_resource type="CircleShape2D" id="2"]
+resource_local_to_scene = true
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="4"]
+resource_local_to_scene = true
+
+[node name="circle" type="CharacterBody2D" groups=["circle"]]
+z_index = 1
+input_pickable = true
+script = ExtResource("1")
+
+[node name="collider" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="detectRad" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="collider" type="CollisionShape2D" parent="detectRad"]
+shape = SubResource("2")
+
+[node name="touch_rad" type="Area2D" parent="." groups=["touch"]]
+collision_layer = 10
+collision_mask = 10
+
+[node name="collider" type="CollisionShape2D" parent="touch_rad"]
+shape = SubResource("4")
+
+[node name="sizeTween" type="Tween" parent="."]
+_import_path = NodePath("")
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+editor_description = ""
+script = null
+
+[node name="colorTween" type="Tween" parent="."]
+_import_path = NodePath("")
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+editor_description = ""
+script = null
+
+[node name="moveTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="cycle" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="bricks" type="Node2D" parent="."]
+
+[node name="name" type="Label" parent="."]
+offset_right = 67.0
+offset_bottom = 51.0
+text = "joe"
+
+[connection signal="mouse_entered" from="." to="." method="_on_circle_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_circle_mouse_exited"]
+[connection signal="area_entered" from="detectRad" to="." method="_on_detectRad_area_entered"]
+[connection signal="area_exited" from="detectRad" to="." method="_on_detectRad_area_exited"]
+[connection signal="body_entered" from="detectRad" to="." method="_on_detectRad_body_entered"]
+[connection signal="body_exited" from="detectRad" to="." method="_on_detectRad_body_exited"]
+[connection signal="body_entered" from="touch_rad" to="." method="_on_touch_rad_body_entered"]
+[connection signal="timeout" from="moveTimer" to="." method="_on_moveTimer_timeout"]
+[connection signal="timeout" from="cycle" to="." method="_on_cycle_timeout"]

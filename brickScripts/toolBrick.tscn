@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://bricks/tools.jpg" type="Texture2D" id=1]
+
+[sub_resource type="RectangleShape2D" id=1]
+size = Vector2( 100, 100 )
+
+[node name="toolBrick" type="Area2D" groups=["brick"]]
+
+[node name="sprite" type="Sprite2D" parent="."]
+scale = Vector2( 2.3, 2.3 )
+texture = ExtResource( 1 )
+
+[node name="collider" type="CollisionShape2D" parent="."]
+position = Vector2( -1.38986, -0.926582 )
+shape = SubResource( 1 )

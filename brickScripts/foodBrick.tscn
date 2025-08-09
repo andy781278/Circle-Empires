@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://bricks/food.jpg" type="Texture2D" id=1]
+[ext_resource path="res://brickScripts/Brick.gd" type="Script" id=2]
+
+[sub_resource type="RectangleShape2D" id=2]
+size = Vector2( 35, 35 )
+
+[node name="foodBrick" type="RigidBody2D" groups=["brick", "food"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource( 2 )
+
+[node name="collider" type="CollisionShape2D" parent="."]
+shape = SubResource( 2 )
+
+[node name="sprite" type="Sprite2D" parent="."]
+scale = Vector2( 0.095, 0.095 )
+texture = ExtResource( 1 )
